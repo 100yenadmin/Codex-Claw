@@ -42,6 +42,17 @@ checkJson(".agents/plugins/marketplace.json");
 checkJson("plugins/codex-claw/.codex-plugin/plugin.json");
 checkJson("plugins/codex-claw/hooks.json");
 
+try {
+  const hooks = JSON.parse(readFileSync(resolve(repoRoot, "plugins/codex-claw/hooks.json"), "utf8"));
+  if (hooks.hooks?.SessionStart) pass("SessionStart hook configured");
+  else fail("SessionStart hook configured", "missing");
+
+  if (hooks.hooks?.UserPromptSubmit) pass("UserPromptSubmit post-compaction hook configured");
+  else fail("UserPromptSubmit post-compaction hook configured", "missing");
+} catch (error) {
+  fail("hook configuration inspection", error.message);
+}
+
 const configPath = resolve(homedir(), ".codex", "config.toml");
 if (!existsSync(configPath)) {
   fail("~/.codex/config.toml", "missing");

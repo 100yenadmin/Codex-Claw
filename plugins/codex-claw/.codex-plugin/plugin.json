@@ -1,6 +1,6 @@
 {
   "name": "codex-claw",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Loads local AGENTS.md and SOUL.md style context into Codex Desktop sessions through a SessionStart hook.",
   "author": {
     "name": "100yenadmin",

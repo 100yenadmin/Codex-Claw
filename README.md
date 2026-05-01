@@ -12,7 +12,7 @@ This package adds:
 
 - `.agents/plugins/marketplace.json`, so Codex can discover the local plugin marketplace.
 - `plugins/codex-claw/.codex-plugin/plugin.json`, the plugin manifest.
-- `plugins/codex-claw/hooks.json`, a `SessionStart` hook that runs the loader.
+- `plugins/codex-claw/hooks.json`, `SessionStart` and `UserPromptSubmit` hooks that run the loader.
 - `plugins/codex-claw/scripts/load-context.mjs`, the hook script that reads `AGENTS.md` and `SOUL.md`.
 - `plugins/codex-claw/assets/AGENTS.md` and `plugins/codex-claw/assets/SOUL.md`, the files you customize.
 - `plugins/codex-claw/skills/codex-claw/SKILL.md`, a small helper skill for testing and reviewing the loader.
@@ -51,7 +51,8 @@ Then point the plugin at your own files by creating `~/.codex/codex-claw.json`:
 {
   "agentsPath": "/absolute/path/to/AGENTS.md",
   "soulPath": "/absolute/path/to/SOUL.md",
-  "mode": "full"
+  "mode": "full",
+  "userPromptReinject": "after_compact"
 }
 ```
 
@@ -130,6 +131,35 @@ The hook writes a tiny diagnostic log to:
 ```
 
 The hook reads file paths from `~/.codex/codex-claw.json` first. If that file does not exist, it falls back to the bundled placeholder files inside the plugin.
+
+## Post-Compaction Reinjection
+
+Codex Claw now handles compaction in two layers:
+
+- `SessionStart` includes a `compact` matcher for runtimes that restart hook context after compacting.
+- `UserPromptSubmit` watches the transcript for compaction markers and reinjects context on the next user prompt after a new compaction.
+
+The default policy is:
+
+```json
+{
+  "userPromptReinject": "after_compact"
+}
+```
+
+That means Codex Claw does not resend your full files on every normal prompt. It only uses the prompt hook as a post-compaction recovery path.
+
+Available policies:
+
+- `after_compact`: reinject once after each detected compaction. This is the default.
+- `every_prompt`: reinject on every user prompt. This is expensive and usually unnecessary.
+- `off`: disable prompt-time reinjection.
+
+You can also set the policy with an environment variable:
+
+```bash
+CODEX_CLAW_USER_PROMPT_REINJECT=every_prompt /Applications/Codex.app/Contents/MacOS/Codex
+```
 
 ## Modes
 

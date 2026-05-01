@@ -96,8 +96,32 @@ Create `~/.codex/codex-claw.json`:
 {
   "agentsPath": "/absolute/path/to/AGENTS.md",
   "soulPath": "/absolute/path/to/SOUL.md",
-  "mode": "full"
+  "mode": "full",
+  "userPromptReinject": "after_compact"
 }
 ```
 
 Restart Codex Desktop after changing this file.
+
+## Context disappears after compaction
+
+Codex Claw uses two mechanisms for this:
+
+- A `SessionStart` `compact` matcher when the runtime emits compaction as a session-start source.
+- A `UserPromptSubmit` hook that watches the transcript and reinjects once on the next user prompt after a compaction marker appears.
+
+Make sure your config does not disable prompt-time reinjection:
+
+```json
+{
+  "userPromptReinject": "after_compact"
+}
+```
+
+To force reinjection on every prompt while debugging:
+
+```bash
+CODEX_CLAW_USER_PROMPT_REINJECT=every_prompt /Applications/Codex.app/Contents/MacOS/Codex
+```
+
+Switch it back to `after_compact` afterward to avoid extra token use.
