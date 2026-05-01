@@ -4,7 +4,7 @@ Bring your own `AGENTS.md` and `SOUL.md` style context into Codex Desktop with a
 
 Codex Claw installs a `SessionStart` hook that injects the files in `plugins/codex-claw/assets/` into each new Codex session as additional context. It is meant for people moving between OpenClaw-style workspaces and native Codex who want their agent preferences, voice, and collaboration notes available without manually pasting them every time.
 
-The repo ships with safe placeholder files. Replace them with your own files before using it seriously.
+The repo ships with safe placeholder files. Replace them with your own files before using it seriously (or have it link to the location of your agent's workspace files where they are!).
 
 ## What it changes
 
