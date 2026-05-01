@@ -1,0 +1,20 @@
+{
+  "name": "codex-claw",
+  "interface": {
+    "displayName": "Codex Claw"
+  },
+  "plugins": [
+    {
+      "name": "codex-claw",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-claw"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "SCRIPT=$(find \"$HOME/.codex/plugins/cache\" -path \"*/codex-claw/*/scripts/load-context.mjs\" -type f 2>/dev/null | sort | tail -n 1); if [ -z \"$SCRIPT\" ]; then printf '{\"continue\":true,\"suppressOutput\":true,\"systemMessage\":\"Codex Claw hook could not locate its installed script.\"}\\n'; else node \"$SCRIPT\" --mode \"${CODEX_CLAW_MODE:-full}\"; fi",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

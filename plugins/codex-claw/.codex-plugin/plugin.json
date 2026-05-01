@@ -1,0 +1,42 @@
+{
+  "name": "codex-claw",
+  "version": "0.1.0",
+  "description": "Loads local AGENTS.md and SOUL.md style context into Codex Desktop sessions through a SessionStart hook.",
+  "author": {
+    "name": "100yenadmin",
+    "url": "https://github.com/100yenadmin"
+  },
+  "homepage": "https://github.com/100yenadmin/Codex-Claw",
+  "repository": "https://github.com/100yenadmin/Codex-Claw",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "openclaw",
+    "soul",
+    "agents",
+    "session-start",
+    "hooks"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks.json",
+  "interface": {
+    "displayName": "Codex Claw",
+    "shortDescription": "Load your AGENTS.md and SOUL.md context into each Codex session.",
+    "longDescription": "Codex Claw is a local Codex plugin that injects user-provided AGENTS.md and SOUL.md style files at SessionStart so personal collaboration preferences can follow a native Codex Desktop session.",
+    "developerName": "100yenadmin",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "websiteURL": "https://github.com/100yenadmin/Codex-Claw",
+    "privacyPolicyURL": "https://github.com/100yenadmin/Codex-Claw",
+    "termsOfServiceURL": "https://github.com/100yenadmin/Codex-Claw",
+    "defaultPrompt": [
+      "Check whether Codex Claw context is present.",
+      "Review my loaded AGENTS.md and SOUL.md for native Codex compatibility."
+    ],
+    "brandColor": "#2563EB",
+    "screenshots": []
+  }
+}

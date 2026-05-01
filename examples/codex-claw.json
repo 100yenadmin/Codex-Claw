@@ -1,0 +1,5 @@
+{
+  "agentsPath": "/absolute/path/to/AGENTS.md",
+  "soulPath": "/absolute/path/to/SOUL.md",
+  "mode": "full"
+}
